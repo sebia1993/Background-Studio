@@ -1,0 +1,36 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_opacity_edit_reuses_unchanged_pixel_layers ________________
+
+    def test_opacity_edit_reuses_unchanged_pixel_layers():
+>       from background_studio.engine.preview_cache import LayerPreviewCache
+E       ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+
+tests/test_preview_layer_cache.py:13: ModuleNotFoundError
+_______ test_parameter_and_seed_changes_invalidate_only_dependent_layers _______
+
+    def test_parameter_and_seed_changes_invalidate_only_dependent_layers():
+>       from background_studio.engine.preview_cache import LayerPreviewCache
+E       ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+
+tests/test_preview_layer_cache.py:24: ModuleNotFoundError
+_______________ test_glow_invalidates_when_source_pixels_change ________________
+
+    def test_glow_invalidates_when_source_pixels_change():
+>       from background_studio.engine.preview_cache import LayerPreviewCache
+E       ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+
+tests/test_preview_layer_cache.py:38: ModuleNotFoundError
+______ test_cache_is_bounded_and_full_render_never_reads_or_populates_it _______
+
+    def test_cache_is_bounded_and_full_render_never_reads_or_populates_it():
+>       from background_studio.engine.preview_cache import LayerPreviewCache
+E       ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+
+tests/test_preview_layer_cache.py:51: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_preview_layer_cache.py::test_opacity_edit_reuses_unchanged_pixel_layers - ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+FAILED tests/test_preview_layer_cache.py::test_parameter_and_seed_changes_invalidate_only_dependent_layers - ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+FAILED tests/test_preview_layer_cache.py::test_glow_invalidates_when_source_pixels_change - ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+FAILED tests/test_preview_layer_cache.py::test_cache_is_bounded_and_full_render_never_reads_or_populates_it - ModuleNotFoundError: No module named 'background_studio.engine.preview_cache'
+4 failed in 0.09s

@@ -1,0 +1,16 @@
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_batch.py _____________________
+ImportError while importing test module '/mnt/data/Background-Studio/tests/test_batch.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_batch.py:8: in <module>
+    from background_studio.export.batch import BatchRequest,run_batch,validate_request
+E   ModuleNotFoundError: No module named 'background_studio.export.batch'
+=========================== short test summary info ============================
+ERROR tests/test_batch.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s

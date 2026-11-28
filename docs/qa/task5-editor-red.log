@@ -1,0 +1,60 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_layer_edit_is_immutable_and_marks_dirty _________________
+
+    def test_layer_edit_is_immutable_and_marks_dirty():
+>       from background_studio.ui.editor import Editor
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:9: ModuleNotFoundError
+_______________ test_reorder_and_reset_preserve_canvas_and_seed ________________
+
+    def test_reorder_and_reset_preserve_canvas_and_seed():
+>       from background_studio.ui.editor import Editor
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:21: ModuleNotFoundError
+___________________ test_invalid_edit_does_not_replace_state ___________________
+
+    def test_invalid_edit_does_not_replace_state():
+>       from background_studio.ui.editor import Editor
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:34: ModuleNotFoundError
+_______ test_nested_color_change_renders_and_randomize_preserves_canvas ________
+
+    def test_nested_color_change_renders_and_randomize_preserves_canvas():
+>       from background_studio.ui.editor import Editor
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:44: ModuleNotFoundError
+____________________ test_project_switch_and_saved_snapshot ____________________
+
+    def test_project_switch_and_saved_snapshot():
+>       from background_studio.ui.editor import Editor
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:55: ModuleNotFoundError
+_________ test_latest_preview_invalidates_immediately_and_cancellation _________
+
+    def test_latest_preview_invalidates_immediately_and_cancellation():
+>       from background_studio.ui.editor import PreviewGate
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:65: ModuleNotFoundError
+_________ test_preview_cache_is_bounded_and_separates_canvas_and_seed __________
+
+    def test_preview_cache_is_bounded_and_separates_canvas_and_seed():
+>       from background_studio.ui.editor import PreviewCache
+E       ModuleNotFoundError: No module named 'background_studio.ui.editor'
+
+tests/test_editor.py:76: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_editor.py::test_layer_edit_is_immutable_and_marks_dirty - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+FAILED tests/test_editor.py::test_reorder_and_reset_preserve_canvas_and_seed - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+FAILED tests/test_editor.py::test_invalid_edit_does_not_replace_state - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+FAILED tests/test_editor.py::test_nested_color_change_renders_and_randomize_preserves_canvas - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+FAILED tests/test_editor.py::test_project_switch_and_saved_snapshot - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+FAILED tests/test_editor.py::test_latest_preview_invalidates_immediately_and_cancellation - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+FAILED tests/test_editor.py::test_preview_cache_is_bounded_and_separates_canvas_and_seed - ModuleNotFoundError: No module named 'background_studio.ui.editor'
+7 failed in 0.09s

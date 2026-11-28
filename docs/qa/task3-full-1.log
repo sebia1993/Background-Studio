@@ -1,0 +1,4 @@
+{"design": "navy_cyan", "width": 3000, "height": 2000, "render_seconds": 1.953, "pixel_sha256": "3f0d446389dcb72d779925464d95155554fb587b5418364ee817cd90404a0578", "peak_rss_kib": 231840}
+{"design": "navy_cyan", "width": 6000, "height": 4000, "render_seconds": 7.091, "pixel_sha256": "8b9e5329ba38214b0018030ec4f69abf0a54d974a4689596aa94339b0ee1d201", "peak_rss_kib": 531944}
+{"design": "white_diagonal", "width": 3000, "height": 2000, "render_seconds": 1.555, "pixel_sha256": "92fef4746cc7746a2f71539a1cbb50b389db7f14dd6c4723c20dd4200b85867f", "peak_rss_kib": 531944}
+{"design": "white_diagonal", "width": 6000, "height": 4000, "render_seconds": 6.906, "pixel_sha256": "c052c1e7b542e5902aacb794024a4a1675b0b0b81235b26610476480b5488fea", "peak_rss_kib": 541160}

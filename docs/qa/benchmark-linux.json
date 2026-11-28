@@ -1,0 +1,15 @@
+{
+  "environment": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "pillow": "12.3.0",
+  "numpy": "2.3.5",
+  "preview_count": 20,
+  "preview_median_ms": 185.6,
+  "preview_max_ms": 275.41,
+  "preview_peak_rss_mib": 121.95,
+  "8k_design": "pastel_mesh",
+  "8k_render_seconds": 14.76,
+  "8k_render_peak_rss_mib": 650.07,
+  "8k_png_decoded": true,
+  "process_peak_after_decode_mib": 650.07
+}

@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "frozen": false,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "designs": {
+    "navy_cyan": "4a4c47b5fcec4d7564b2474105f3389d26735a8308029ec774458fb1441ceb3d",
+    "white_diagonal": "f1a9fa54d7170a0847126021f873f995fbc3e3b1e76c8a77ebd91bd53d8b4395",
+    "glowing_lines": "c5e6ba1cf5512938e1aeda0786c8fce214e9d32472c10edfe875b943738f8b1b",
+    "blue_halftone": "6dd4e457f6c684ad63f898825315ce4f664182be3665451f0ee74c2b5c17e448",
+    "pastel_mesh": "0771d9bc9d6346065230a25293b87f51d200b39f281d6d452dec1b3aa4e947e3",
+    "black_gold": "66fb39cb69d2bb20c49fb158c3f98d11a08ccb4148670c1aab5d4e11b0ef0ea4",
+    "digital_grid": "627b168473096ebaf4a376bc723365f402ab854c3c0631413ee1414126258e76",
+    "beige_paper": "9f63b35e8a67790bb5e1e1cc6ce855e263244bfee603e620e4183c03d3076696"
+  },
+  "formats": [
+    "png",
+    "jpg",
+    "webp"
+  ],
+  "batch": {
+    "success": 12,
+    "failed": 0,
+    "cancelled": 0
+  },
+  "cancelled_batch": {
+    "success": 0,
+    "failed": 0,
+    "cancelled": 12
+  },
+  "elapsed_seconds": 2.291
+}

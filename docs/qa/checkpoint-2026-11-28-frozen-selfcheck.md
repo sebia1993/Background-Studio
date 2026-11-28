@@ -1,0 +1,16 @@
+# Background Studio B-2 — frozen executable self-check checkpoint
+
+Parent: `0f7df57`, branch `feature/b2-development`. Status: source checkpoint only, not a Windows release.
+
+## Implemented and verified
+- Added `python -m background_studio --self-check <new empty folder>` and corresponding frozen executable command. Runs without importing Qt. Uses a temporary sample directory, renders all eight designs with deterministic seed 20261128 at 450×300, saves/reloads the JSON project, verifies RGBA PNG pixel equality and ICC profile, checks JPEG and lossless WebP decoding, completes a 12-image two-template/two-size batch, then verifies cancellation of another 12-item batch. Writes an atomic JSON diagnostic with per-design pixel SHA-256, environment, status, timings and result counts; refuses nonempty destination. Sample files are removed.
+- The native Windows builder requires both onedir and onefile binaries to execute this self-check after the existing GUI smoke test, validates that the report is marked frozen, all eight design hashes are present and valid, formats and batch counts match, and records the evidence SHA-256 in candidate-build.json. Source-only evidence is rejected. This is additional diagnostic evidence, not a substitute for independent/manual Windows release validation.
+- Test-first results: initial entrypoint test failed because Qt import was attempted; initial build-gate test failed because the verifier was missing; malformed-hash regression initially failed because hash validation was absent. Implemented fixes, reran tests. Final `python -m pytest -q -rs --junitxml=/tmp/background-studio-current-tests.xml`: **152 passed, 1 skipped** in 12.51 s. The skipped module contains eight Qt GUI tests. `python -m compileall -q src tools tests` passed.
+- Actual Linux source diagnostic returned zero, 8/8 design hashes, three codecs, 12 images success, 12 cancellations, elapsed 2.291 s. See `self-check-linux.json`. `frozen: false` explicitly identifies this as source evidence.
+- Original ZIP SHA-256 unchanged: `dbb9bc40ab99dd803dc40272788ea4f35eb8d54bd5278bc079acd114235f8c5b`.
+
+## Rulings and unresolved blockers
+- Reused the isolated local feature branch; no remote or public publication. Added diagnostic as a CLI mode rather than a GUI feature; it uses small render dimensions to keep native packaging smoke tests inexpensive, not to certify maximum-resolution output or GUI performance.
+- Local Python 3.13/Linux environment has no PySide6 or PyInstaller; package index yielded no available PySide6 distributions. Native Windows build and clean Windows 11 offline test remain blocked. No actual EXE, Windows timing, verified license inventory or independent code reviewer available. GUI tests remain unexecuted, and no final mail sent.
+- The self-check gate validates locally generated build evidence, not a cryptographic attestation. Synthetic report validation tests cannot establish that an actual frozen executable was built or executed.
+- Approved Google Drive delivery remains private to recipient after all release gates; this is only a private source checkpoint. Next required work: run native Windows builder and real GUI suite, clean Windows 11 verification, target performance, license and final review, then distribute verified executable.

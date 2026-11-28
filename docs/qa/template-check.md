@@ -1,0 +1,8 @@
+# Task 3 — Source-size verification (Linux)
+- Original JSX colors, layer count, order, opacity and modes were checked against the eight source blocks and approved specification.
+- `python -m pytest -q`: 100 passed (small render, state, blend, seed, visibility/order, glow and random modes).
+- `PYTHONPATH=src python tools/render_reference.py --designs ...`: all 16 original-size outputs rendered, encoded to PNG and decoded at exact dimensions; raw decoded pixels matched generated pixels. Logs `task3-full-*.log` and JSON retain measurements.
+- Inspected the actual 8-image contact sheet: gradients and lighting, diagonal white planes, thin glowing diagonal lines, two halftone corners, pastel mesh, gold corners, dark blue grid and warm paper are visually present. Grid/line/fiber effects are intentionally subtle; no actual Photoshop reference is available for pixel or visual equivalence checks.
+- CPU Linux Python 3.13.5 preliminary results, not Windows acceptance: 6000x4000 rendering 5.594–10.662 s; process peak RSS (including encode/decode) <=598672 KiB in the four runs.
+- Rulings: preserve original 1500x1000 reference-space coordinates in recipes; normalize at render time; use grouped patterns.py rather than eight repetitive render modules; color blend mode IDs lowercase; grain conversion sigma=amount*2.55 is approximate; anti-alias coverage for subpixel geometry is approximate; premultiplied glow; pattern overlaps drawn using Pillow (not exact Photoshop selection semantics). Default grain seed and LCG fiber seed fixed at 8719.
+- Remaining: calibration against actual Photoshop, richer parameter constraints and GUI controls, 8K/20-cycle and Windows tests. No independent reviewer was available.

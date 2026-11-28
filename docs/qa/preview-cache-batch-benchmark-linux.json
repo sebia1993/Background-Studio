@@ -1,0 +1,17 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "cpu_logical": 5,
+  "preview_count": 20,
+  "preview_design": "pastel_mesh",
+  "preview_uncached_median_ms": 266.3,
+  "preview_cached_median_ms": 215.26,
+  "same_pixel_hashes": true,
+  "layer_cache_hits": 133,
+  "layer_cache_misses": 7,
+  "layer_cache_bytes": 17203200,
+  "layer_cache_limit_bytes": 25165824,
+  "batch_decoded": 20,
+  "batch_seconds": 1.826,
+  "peak_rss_mib": 134.96
+}

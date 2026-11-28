@@ -1,0 +1,4 @@
+{"design": "glowing_lines", "width": 3000, "height": 2000, "render_seconds": 2.681, "pixel_sha256": "9ec8969946588b95f2fa5c33de98a4913cb1b0fa21aba17c1847f0af02b34611", "peak_rss_kib": 230892}
+{"design": "glowing_lines", "width": 6000, "height": 4000, "render_seconds": 9.898, "pixel_sha256": "125623794c1c95cf111f2ec820e5ef3a668b99b92cb1adde1753e369c2757306", "peak_rss_kib": 598672}
+{"design": "blue_halftone", "width": 3000, "height": 2000, "render_seconds": 1.736, "pixel_sha256": "10b30ff0686b461ac1b48b06b496f06facfc3313bfcb62cc7da8935e73e7b76e", "peak_rss_kib": 598672}
+{"design": "blue_halftone", "width": 6000, "height": 4000, "render_seconds": 7.542, "pixel_sha256": "999fa90e31473f49b03b7a01d0e2187a51bbe66db1f57124c2b75d16b37e96ac", "peak_rss_kib": 598672}

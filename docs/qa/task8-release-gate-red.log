@@ -1,0 +1,56 @@
+...FFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________ test_desktop_release_gate_rejects_skipped_and_missing_tests __________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_desktop_release_gate_reje0')
+
+    def test_desktop_release_gate_rejects_skipped_and_missing_tests(tmp_path):
+        m=module()
+>       assert m.verify_test_report(_report(tmp_path))['gui_passed']==8
+               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'build_windows' has no attribute 'verify_test_report'
+
+tests/test_windows_build.py:57: AttributeError
+__________ test_desktop_release_gate_rejects_absent_or_corrupt_report __________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_desktop_release_gate_reje1')
+
+    def test_desktop_release_gate_rejects_absent_or_corrupt_report(tmp_path):
+        m=module()
+        with pytest.raises(RuntimeError, match='report'):
+>           m.verify_test_report(tmp_path/'absent.xml')
+            ^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'build_windows' has no attribute 'verify_test_report'
+
+tests/test_windows_build.py:69: AttributeError
+___________ test_candidate_output_must_not_reuse_previous_artifacts ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_candidate_output_must_not0')
+
+    def test_candidate_output_must_not_reuse_previous_artifacts(tmp_path):
+        m=module(); p=tmp_path/'new'
+>       m.prepare_output(p); assert p.is_dir()
+        ^^^^^^^^^^^^^^^^
+E       AttributeError: module 'build_windows' has no attribute 'prepare_output'
+
+tests/test_windows_build.py:80: AttributeError
+___________________ test_candidate_must_be_x64_pe_executable ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_candidate_must_be_x64_pe_0')
+
+    def test_candidate_must_be_x64_pe_executable(tmp_path):
+        import struct
+        m=module(); p=tmp_path/'candidate.exe'
+        p.write_bytes(b'fake binary')
+        with pytest.raises(RuntimeError, match='PE'):
+>           m.verify_executable(p)
+            ^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'build_windows' has no attribute 'verify_executable'
+
+tests/test_windows_build.py:92: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_windows_build.py::test_desktop_release_gate_rejects_skipped_and_missing_tests - AttributeError: module 'build_windows' has no attribute 'verify_test_report'
+FAILED tests/test_windows_build.py::test_desktop_release_gate_rejects_absent_or_corrupt_report - AttributeError: module 'build_windows' has no attribute 'verify_test_report'
+FAILED tests/test_windows_build.py::test_candidate_output_must_not_reuse_previous_artifacts - AttributeError: module 'build_windows' has no attribute 'prepare_output'
+FAILED tests/test_windows_build.py::test_candidate_must_be_x64_pe_executable - AttributeError: module 'build_windows' has no attribute 'verify_executable'
+4 failed, 3 passed in 0.08s

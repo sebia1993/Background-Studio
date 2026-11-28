@@ -1,0 +1,43 @@
+name: Background Studio Windows x64 QA candidate
+# This is a local template until an authorized project repository is available.
+# No automatic publication, release creation, or email delivery.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-candidate:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install pinned candidate build dependencies
+        run: |
+          python -m pip install -r packaging/requirements-windows.txt
+          python -m pip check
+      - name: Run automated tests, native builds and frozen diagnostics
+        run: python tools/build_windows.py --output dist/windows-candidate
+      - name: Upload private QA candidate artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BackgroundStudio-Windows-x64-QA-candidate
+          path: dist/windows-candidate/BackgroundStudio-QA-candidate.zip
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain automated verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BackgroundStudio-build-evidence
+          path: |
+            dist/windows-candidate/test-results.xml
+            dist/windows-candidate/candidate-build.json
+            dist/windows-candidate/diagnostics/**
+            dist/windows-candidate/release-materials/**
+          if-no-files-found: ignore
+          retention-days: 7

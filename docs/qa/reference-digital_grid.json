@@ -1,0 +1,38 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "quick": false,
+  "results": [
+    {
+      "design": "digital_grid",
+      "width": 3000,
+      "height": 2000,
+      "render_seconds": 1.907,
+      "pixel_sha256": "e262ead30d8deab77b6ea571d6faf7e5c351df9ca7c4ccaf50a9afb330031ebc",
+      "peak_rss_kib": 232328
+    },
+    {
+      "design": "digital_grid",
+      "width": 6000,
+      "height": 4000,
+      "render_seconds": 6.941,
+      "pixel_sha256": "6a095bfba34928d2395c02e9f7d81fa787617222a719afb9d92486c15b8dcc6a",
+      "peak_rss_kib": 539852
+    },
+    {
+      "design": "beige_paper",
+      "width": 3000,
+      "height": 2000,
+      "render_seconds": 1.552,
+      "pixel_sha256": "340031e9db07e7db392add027d4b31a90c6443f5fffeb9128d30e2ef2d1ab8e7",
+      "peak_rss_kib": 539852
+    },
+    {
+      "design": "beige_paper",
+      "width": 6000,
+      "height": 4000,
+      "render_seconds": 6.751,
+      "pixel_sha256": "6490a02108de8409bf9d1c65a051a18884ce36ce25563382686aab0c1d6f40a9",
+      "peak_rss_kib": 539852
+    }
+  ]
+}

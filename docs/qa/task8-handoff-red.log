@@ -1,0 +1,114 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_distribution_inventory_copies_license_files _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-19/test_distribution_inventory_co0')
+
+    def test_distribution_inventory_copies_license_files(tmp_path):
+        site = tmp_path/'site'; dist = site/'demo-1.0.dist-info'; dist.mkdir(parents=True)
+        (dist/'METADATA').write_text('Metadata-Version: 2.4\nName: demo\nVersion: 1.0\nLicense-Expression: MIT\nLicense-File: LICENSE\n',encoding='utf-8')
+        (dist/'licenses').mkdir(); (dist/'licenses/LICENSE').write_text('demo copyright and permission notice',encoding='utf-8')
+        (dist/'RECORD').write_text('demo-1.0.dist-info/licenses/LICENSE,,\n',encoding='utf-8')
+>       m=module(); inventory=m.collect_distributions(tmp_path/'licenses',[str(site)])
+          ^^^^^^^^
+
+tests/test_windows_handoff.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_windows_handoff.py:14: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:1022: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1159: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7f73b0427890>
+path = '/mnt/data/Background-Studio/tools/release_materials.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+
+<frozen importlib._bootstrap_external>:1217: FileNotFoundError
+_____________ test_distribution_inventory_reports_missing_license ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-19/test_distribution_inventory_re0')
+
+    def test_distribution_inventory_reports_missing_license(tmp_path):
+        site=tmp_path/'site'; dist=site/'demo-1.0.dist-info'; dist.mkdir(parents=True)
+        (dist/'METADATA').write_text('Metadata-Version: 2.1\nName: demo\nVersion: 1.0\n',encoding='utf-8')
+>       m=module(); inventory=m.collect_distributions(tmp_path/'licenses',[str(site)])
+          ^^^^^^^^
+
+tests/test_windows_handoff.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_windows_handoff.py:14: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:1022: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1159: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7f73b0427770>
+path = '/mnt/data/Background-Studio/tools/release_materials.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+
+<frozen importlib._bootstrap_external>:1217: FileNotFoundError
+______________ test_frozen_inventory_records_real_bytes_and_paths ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-19/test_frozen_inventory_records_0')
+
+    def test_frozen_inventory_records_real_bytes_and_paths(tmp_path):
+>       m=module(); d=tmp_path/'app'; (d/'_internal').mkdir(parents=True)
+          ^^^^^^^^
+
+tests/test_windows_handoff.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_windows_handoff.py:14: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:1022: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1159: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7f73b02966f0>
+path = '/mnt/data/Background-Studio/tools/release_materials.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+
+<frozen importlib._bootstrap_external>:1217: FileNotFoundError
+___ test_candidate_package_keeps_exe_and_evidence_without_declaring_release ____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-19/test_candidate_package_keeps_e0')
+
+    def test_candidate_package_keeps_exe_and_evidence_without_declaring_release(tmp_path):
+>       m=module(); candidate=tmp_path/'candidate'; (candidate/'onefile').mkdir(parents=True); (candidate/'release-materials').mkdir(); (candidate/'diagnostics').mkdir()
+          ^^^^^^^^
+
+tests/test_windows_handoff.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_windows_handoff.py:14: in module
+    spec.loader.exec_module(mod)
+<frozen importlib._bootstrap_external>:1022: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1159: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x7f73b02968d0>
+path = '/mnt/data/Background-Studio/tools/release_materials.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+
+<frozen importlib._bootstrap_external>:1217: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_windows_handoff.py::test_distribution_inventory_copies_license_files - FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+FAILED tests/test_windows_handoff.py::test_distribution_inventory_reports_missing_license - FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+FAILED tests/test_windows_handoff.py::test_frozen_inventory_records_real_bytes_and_paths - FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+FAILED tests/test_windows_handoff.py::test_candidate_package_keeps_exe_and_evidence_without_declaring_release - FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/Background-Studio/tools/release_materials.py'
+4 failed in 0.09s
