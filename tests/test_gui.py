@@ -13,11 +13,16 @@ from background_studio.ui.main_window import MainWindow
 @pytest.fixture
 def window(qtbot):
     w = MainWindow(replace(original('navy_cyan'),canvas=CanvasSpec(300,256)))
-    qtbot.addWidget(w); w.show()
-    yield w
-    w.editor.mark_saved()
-    w.close()
-    qtbot.waitUntil(lambda: w.active_job is None, timeout=15000)
+    # Own the widget lifecycle here: pytest-qt closes registered widgets
+    # before yield-fixture teardown, which can block on a dirty-project dialog.
+    w.show()
+    try:
+        yield w
+    finally:
+        w.editor.mark_saved()
+        w.close()
+        qtbot.waitUntil(lambda: w.active_job is None and not w.isVisible(), timeout=15000)
+        w.deleteLater()
 
 
 def test_selection(window,qtbot):
