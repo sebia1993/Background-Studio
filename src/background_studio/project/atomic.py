@@ -13,7 +13,8 @@ def atomic_write(path:Path,writer:Callable[[Path],None],cancel=None)->Path:
     os.close(fd); temp=Path(name)
     try:
         writer(temp)
-        with temp.open('rb') as f: os.fsync(f.fileno())
+        # Windows FlushFileBuffers requires a handle opened with write access.
+        with temp.open('r+b') as f: os.fsync(f.fileno())
         if cancel and cancel(): raise RenderCancelled('Cancelled before committing file')
         # Atomic, no-clobber commit on NTFS and local Unix file systems supporting hard links.
         # On Windows os.rename itself fails if destination exists (including FAT/exFAT).

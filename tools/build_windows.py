@@ -116,11 +116,11 @@ def main(argv=None):
     if sys.maxsize<=2**32:print('64-bit Python required',file=sys.stderr);return 2
     for name in ('PIL','numpy','PySide6','pytest','pytestqt','PyInstaller'):importlib.import_module(name)
     output=args.output.resolve(); prepare_output(output)
-    env=os.environ.copy(); env['QT_QPA_PLATFORM']='offscreen'
+    env=os.environ.copy(); env['QT_QPA_PLATFORM']='offscreen'; env['PYTHONUNBUFFERED']='1'
     report=output/'test-results.xml'
     # An inherited PYTEST_ADDOPTS could deselect tests or turn failures into xfails.
     env.pop('PYTEST_ADDOPTS',None)
-    subprocess.run([sys.executable,'-m','pytest','-q','-rs','--junitxml',str(report)],cwd=ROOT,env=env,check=True)
+    subprocess.run([sys.executable,'-m','pytest','-x','-vv','-rs','--tb=short','-o','faulthandler_timeout=60','--junitxml',str(report)],cwd=ROOT,env=env,check=True,timeout=600)
     verification=verify_test_report(report)
     records=[]
     for mode in ('onedir','onefile'):
