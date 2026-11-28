@@ -1,7 +1,9 @@
 name: Background Studio Windows x64 QA candidate
-# This is a local template until an authorized project repository is available.
+# Candidate builds are limited to the authorized development branch.
 # No automatic publication, release creation, or email delivery.
 on:
+  push:
+    branches: [feature/b2-development]
   workflow_dispatch:
 permissions:
   contents: read
