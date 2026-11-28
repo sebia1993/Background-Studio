@@ -10,13 +10,13 @@ class JobThread(QThread):
     cancelled=Signal(object)
 
     def __init__(self,request_id,operation,event=None,parent=None):
-        super().__init__(parent); self.request_id=request_id; self.operation=operation; self.event=event if event is not None else Event()
+        super().__init__(parent); self.request_id=request_id; self.operation=operation; self._cancel_event=event if event is not None else Event()
 
-    def cancel(self): self.event.set()
+    def cancel(self): self._cancel_event.set()
 
     def run(self):
         try:
-            result=self.operation(self.event.is_set,lambda p:self.progress.emit(self.request_id,p))
+            result=self.operation(self._cancel_event.is_set,lambda p:self.progress.emit(self.request_id,p))
             # A successful return may already have committed files.
             self.result.emit(self.request_id,result)
         except RenderCancelled: self.cancelled.emit(self.request_id)
